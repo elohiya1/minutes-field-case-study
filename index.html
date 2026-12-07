@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minutes Field: Case Study | Esha Lohiya</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101719;--panel:#1a2325;--green:#176B45;--lime:#C6FF00;--text:#f2f5f4;--soft:#c3ceca}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:18px/1.65 Inter,system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:64px 24px 96px}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(52px,9vw,96px);text-transform:uppercase}
+h2{font-size:40px;margin-bottom:16px;text-transform:uppercase}
+h3{font-size:26px;margin-bottom:8px}
+section{margin-top:88px}
+p{margin:0 0 16px;max-width:68ch}
+.kicker{color:var(--lime);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.lede{font-size:23px;color:var(--soft);margin-top:12px}
+.meta,.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:32px}
+.card{background:var(--panel);border-radius:12px;padding:22px;border-top:3px solid var(--green)}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:8px;font-size:16px}
+.card p{font-size:16px;margin:0}
+figure{margin:32px 0}
+img{width:100%;display:block;border-radius:14px;border:1px solid #33433f}
+figcaption{color:var(--soft);font-size:15px;margin-top:10px}
+.pair{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.pair figure{margin:16px 0}
+blockquote{margin:32px 0 0;border-left:4px solid var(--lime);padding-left:20px;font-size:24px;font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:20px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #33433f;vertical-align:top}
+th{color:var(--lime)}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="kicker">Esha Lohiya · CIS 4120 · Fall 2026</p>
+  <h1>Minutes Field</h1>
+  <p class="lede">A playing-time planner that helps youth soccer coaches give every player a fair share, before and during the game.</p>
+  <div class="meta">
+    <div class="card"><h3>My role</h3><p>User research and app development</p></div>
+    <div class="card"><h3>Team</h3><p>Sripriya Challa, Andreea Rusu, Charlotte Willer-Burchardi, Esha Lohiya</p></div>
+    <div class="card"><h3>Platform</h3><p>Web app designed for Safari on iPad</p></div>
+    <div class="card"><h3>Tools</h3><p>React, TypeScript, Express, Postgres on AWS RDS, Vercel, Claude Code</p></div>
+  </div>
+  <figure><img src="images/planner.png" alt="Game planner with a 7-a-side formation on a soccer field and a squad list showing total minutes"><figcaption>The game planner: one lineup per block, with minutes visible on every player.</figcaption></figure>
+</header>
+
+<section>
+  <h2>The problem</h2>
+  <p>A youth coach has to run a game, make substitutions and keep playing time fair, often as an unpaid volunteer. Lineups live on paper or in a notes app, which makes minutes, player needs and mid-game changes hard to keep straight. Stronger players can end up on the field more without anyone intending it. Our team set out to put planning, substitutions and playing time in one place.</p>
+  <blockquote>How might we help a coach see who is getting playing time, and fix it, without adding work on the sideline?</blockquote>
+</section>
+
+<section>
+  <h2>My contribution: user research</h2>
+  <p>I looked at three settings where someone has to manage lineups and time without a dedicated tool.</p>
+  <div class="cards">
+    <div class="card"><h3>Penn Women's Club Soccer</h3><ul>
+      <li>Coaches rely on paper, drawings and informal playbooks</li>
+      <li>No dedicated tool for lineups or minutes</li>
+      <li>A free or low-cost tool would have strong appeal</li></ul></div>
+    <div class="card"><h3>Penn Club Swim</h3><ul>
+      <li>Student coaches manage workouts and lineups in the Notes app</li>
+      <li>No structured record of who has swum which events, or for how long</li>
+      <li>Improvised, low-tech workarounds fill the gap</li></ul></div>
+    <div class="card"><h3>Personal experience in youth sports</h3><ul>
+      <li>Clipboards, pens and printed rosters, which rain and wind can ruin</li>
+      <li>Fair playtime matters, especially for younger ages and their parents</li>
+      <li>Complaints about minutes are occasional, but they happen</li>
+      <li>Younger-age coaches swap one for one; older-age coaches weigh positions and matchups</li></ul></div>
+  </div>
+  <h3 style="margin-top:40px">From findings to features</h3>
+  <table>
+    <tr><th>What we learned</th><th>How the app responds</th></tr>
+    <tr><td>Coaches already sketch lineups on paper</td><td>Drag players onto a drawn field, which keeps the familiar mental model</td></tr>
+    <tr><td>Uneven minutes build up unnoticed</td><td>A minutes ring on every player, a fairness meter and a season report</td></tr>
+    <tr><td>Volunteer coaches have little attention to spare</td><td>Totals are calculated automatically, and an injury updates the rest of the plan</td></tr>
+    <tr><td>Substitution thinking varies with age</td><td>Direct swaps, selectable formations, and 7-a-side or 11-a-side teams</td></tr>
+    <tr><td>Parents care about fair playtime</td><td>A season report that can be shared with parents</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Defining the features</h2>
+  <p>The needs we found pointed to an app built around an interactive soccer field, with these core features:</p>
+  <div class="cards">
+    <div class="card"><h3>Game planning</h3><p>Drag players into positions, block by block</p></div>
+    <div class="card"><h3>Minutes rings</h3><p>Each player's playing time, updating live</p></div>
+    <div class="card"><h3>Fill fairly</h3><p>Help sharing out time more evenly</p></div>
+    <div class="card"><h3>Formations</h3><p>Change the team's shape and positions</p></div>
+    <div class="card"><h3>Live adjustments</h3><p>Handle injuries, red cards and substitutions</p></div>
+    <div class="card"><h3>Season report</h3><p>Playing time across games, shareable with parents</p></div>
+    <div class="card"><h3>Player profiles</h3><p>Minutes and positions for each player</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>My contribution: building the app</h2>
+  <p>I turned our high-fidelity Figma prototype into a working web app covering the three moments a coach needs it: before, during and after a game. I built it with Claude Code, an AI coding tool: I gave it our technical requirements, collected feedback and prototype, then directed the work through testing, deployment and revisions.</p>
+  <p>The interface is React and TypeScript, with a small Express API and a Postgres database on AWS RDS, deployed on Vercel.</p>
+</section>
+
+<section>
+  <h2>Plan the game by dragging players</h2>
+  <p>A match is split into 10 or 12 minute blocks. The coach drags players from the squad onto positions, moves them between spots or takes them off. Each spot holds one player, and a drop on open grass is rejected, so the plan stays valid.</p>
+  <div class="pair">
+    <figure><img src="images/home.png" alt="Home screen with the next match and player check-ins"><figcaption>Home: the next match, and who is sore or tired.</figcaption></figure>
+    <figure><img src="images/eleven.png" alt="11-a-side formation in the game planner"><figcaption>The same planner for an 11-a-side team.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>When the plan breaks mid-game</h2>
+  <p>Injuries are when a paper plan falls apart. The coach drags the player to "Injured", picks a replacement and sees how minutes will change before confirming. Red cards work the same way, with a new shape for one fewer player.</p>
+  <div class="pair">
+    <figure><img src="images/injury-decision.png" alt="Dialog asking who takes the injured player's spot, with before and after minutes"><figcaption>Preview: the injured player goes from 30 to 10 minutes, the replacement from 20 to 40.</figcaption></figure>
+    <figure><img src="images/injury-updated.png" alt="Live match screen after the plan has been updated"><figcaption>Updated: the next substitution is spelled out, with an undo.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Fairness across a season</h2>
+  <p>One game rarely shows a pattern. The season report lists each player's minutes game by game, and a player view breaks down time in defense, midfield and attack.</p>
+  <div class="pair">
+    <figure><img src="images/season.png" alt="Season report table of minutes per player per game"><figcaption>Season report.</figcaption></figure>
+    <figure><img src="images/player-detail.png" alt="Player view with total minutes and blocks by zone"><figcaption>Individual player view.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Iterating on feedback</h2>
+  <table>
+    <tr><th>Feedback</th><th>Change in the app</th></tr>
+    <tr><td>Buttons and numbers on the season report are small</td><td>Larger tappable cells and numbers</td></tr>
+    <tr><td>Not clear that the numbers are minutes</td><td>Labelled "total minutes" throughout</td></tr>
+    <tr><td>Wanted a simpler view of one player</td><td>A Players screen with individual reports</td></tr>
+    <tr><td>Teams need 7 or 11 players, and red cards happen</td><td>Team format setting and red-card handling</td></tr>
+    <tr><td>Names alone are slow to scan</td><td>Profile pictures, with default avatars for everyone</td></tr>
+    <tr><td>Gray text is hard to read</td><td>White or very light gray text, 16px or larger</td></tr>
+  </table>
+  <p style="margin-top:24px">I also added a short tutorial that appears on the first visit and reopens from an info icon.</p>
+  <figure><img src="images/tutorial.png" alt="Welcome tutorial listing each screen of the app"><figcaption>First-visit tutorial.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Findings and limitations</h2>
+  <p>A coach needs useful information without being buried in statistics or fiddly interactions, especially with a game in progress.</p>
+  <p>Our team's evaluation of the app took place in a simulated setting, not during a real match. A sideline trial would show how it holds up under time pressure, distractions and surprises.</p>
+</section>
+
+<section>
+  <h2>Next steps</h2>
+  <ul>
+    <li>Trial the app with coaches during real games</li>
+    <li>Track goals, assists and other performance statistics</li>
+    <li>Suggest lineups from past games</li>
+    <li>Explore a player-impact measure like basketball's plus-minus</li>
+    <li>Work without a connection, and tighten data access before storing details about minors</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Summary of my contributions</h2>
+  <p>I contributed to Minutes Field in two ways. Through user research, I documented how coaches manage lineups and playing time today and where those methods fall short. Through development, I built the working app, from drag-and-drop planning to injury handling and season reports, and revised it in response to feedback.</p>
+</section>
+
+</main>
+</body>
+</html>
